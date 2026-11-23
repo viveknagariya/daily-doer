@@ -1,11 +1,15 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { AnimatePresence } from 'framer-motion';
-import { Plus, Search, Trash2, Edit2, CheckCircle, Circle, RefreshCw, Layers } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plus, Search, Trash2, Edit2, CheckCircle, RefreshCw, Layers } from 'lucide-react';
 
 const App = () => {
   const [tasks, setTasks] = useState(() => {
-    const saved = localStorage.getItem('vtodo_tasks');
-    return saved ? JSON.parse(saved) : [];
+    try {
+      const saved = localStorage.getItem('vtodo_tasks');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
   });
   const [inputValue, setInputValue] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -21,7 +25,7 @@ const App = () => {
   const addTask = (e) => {
     e.preventDefault();
     if (!inputValue.trim()) return;
-    
+
     const newTask = {
       id: Date.now(),
       text: inputValue.trim(),
@@ -29,13 +33,13 @@ const App = () => {
       priority: 'Medium',
       createdAt: new Date().toISOString()
     };
-    
+
     setTasks([newTask, ...tasks]);
     setInputValue('');
   };
 
   const toggleComplete = (id) => {
-    setTasks(tasks.map(task => 
+    setTasks(tasks.map(task =>
       task.id === id ? { ...task, completed: !task.completed } : task
     ));
   };
@@ -51,7 +55,7 @@ const App = () => {
 
   const saveEdit = (id) => {
     if (!editValue.trim()) return;
-    setTasks(tasks.map(task => 
+    setTasks(tasks.map(task =>
       task.id === id ? { ...task, text: editValue.trim() } : task
     ));
     setEditId(null);
@@ -76,7 +80,7 @@ const App = () => {
   return (
     <div className="container">
       <header>
-        <motion.h1 
+        <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
         >
@@ -92,8 +96,8 @@ const App = () => {
           <span>{stats.progress}% Done ({stats.completed}/{stats.total})</span>
         </div>
         <div className="progress-bar">
-          <motion.div 
-            className="progress-fill" 
+          <motion.div
+            className="progress-fill"
             initial={{ width: 0 }}
             animate={{ width: `${stats.progress}%` }}
           />
@@ -103,9 +107,9 @@ const App = () => {
       {/* Input Group */}
       <form className="input-group" onSubmit={addTask}>
         <div style={{ display: 'flex', gap: '8px' }}>
-          <input 
+          <input
             className="primary-input"
-            type="text" 
+            type="text"
             placeholder="What needs to be done?"
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
@@ -119,14 +123,14 @@ const App = () => {
         {/* Search & Filter */}
         <div style={{ display: 'flex', gap: '8px', marginTop: '1rem' }}>
           <div style={{ position: 'relative', flex: 1 }}>
-            <Search 
-              size={18} 
-              style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} 
+            <Search
+              size={18}
+              style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}
             />
-            <input 
+            <input
               className="primary-input"
               style={{ paddingLeft: '40px', width: '100%', height: '42px' }}
-              type="text" 
+              type="text"
               placeholder="Search tasks..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -138,7 +142,7 @@ const App = () => {
       {/* Filter Chips */}
       <div className="filter-container">
         {['all', 'pending', 'completed'].map(f => (
-          <button 
+          <button
             key={f}
             className={`filter-chip ${filter === f ? 'active' : ''}`}
             onClick={() => setFilter(f)}
@@ -152,7 +156,7 @@ const App = () => {
       <div className="todo-list">
         <AnimatePresence mode='popLayout'>
           {filteredTasks.length === 0 ? (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -163,7 +167,7 @@ const App = () => {
             </motion.div>
           ) : (
             filteredTasks.map((task) => (
-              <motion.div 
+              <motion.div
                 key={task.id}
                 layout
                 initial={{ opacity: 0, scale: 0.9, x: -20 }}
@@ -172,7 +176,7 @@ const App = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
                 className="todo-item"
               >
-                <div 
+                <div
                   className={`todo-check ${task.completed ? 'completed' : ''}`}
                   onClick={() => toggleComplete(task.id)}
                 >
@@ -180,13 +184,13 @@ const App = () => {
                 </div>
 
                 {editId === task.id ? (
-                  <input 
+                  <input
                     autoFocus
                     className="todo-text edit-input"
                     value={editValue}
                     onChange={(e) => setEditValue(e.target.value)}
                     onBlur={() => saveEdit(task.id)}
-                    onKeyPress={(e) => e.key === 'Enter' && saveEdit(task.id)}
+                    onKeyDown={(e) => e.key === 'Enter' && saveEdit(task.id)}
                   />
                 ) : (
                   <span className={`todo-text ${task.completed ? 'completed' : ''}`}>
@@ -209,13 +213,13 @@ const App = () => {
       </div>
 
       {tasks.length > 0 && stats.completed > 0 && (
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           style={{ marginTop: '2rem', display: 'flex', justifyContent: 'center' }}
         >
-          <button 
-            className="filter-chip" 
+          <button
+            className="filter-chip"
             style={{ display: 'flex', gap: '6px', alignItems: 'center' }}
             onClick={() => setTasks(tasks.filter(t => !t.completed))}
           >
