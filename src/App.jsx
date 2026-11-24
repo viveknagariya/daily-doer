@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Search, Trash2, Edit2, CheckCircle, RefreshCw, Layers } from 'lucide-react';
+import { Plus, Search, Trash2, Edit2, CheckCircle, Layers } from 'lucide-react';
 
 const App = () => {
   const [tasks, setTasks] = useState(() => {
@@ -124,12 +124,12 @@ const App = () => {
         <div style={{ display: 'flex', gap: '8px', marginTop: '1rem' }}>
           <div style={{ position: 'relative', flex: 1 }}>
             <Search
-              size={18}
-              style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}
+              size={20}
+              style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }}
             />
             <input
               className="primary-input"
-              style={{ paddingLeft: '40px', width: '100%', height: '42px' }}
+              style={{ paddingLeft: '44px', width: '100%' }}
               type="text"
               placeholder="Search tasks..."
               value={searchQuery}
@@ -212,18 +212,23 @@ const App = () => {
         </AnimatePresence>
       </div>
 
-      {tasks.length > 0 && stats.completed > 0 && (
+      {tasks.length > 0 && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           style={{ marginTop: '2rem', display: 'flex', justifyContent: 'center' }}
         >
           <button
-            className="filter-chip"
-            style={{ display: 'flex', gap: '6px', alignItems: 'center' }}
-            onClick={() => setTasks(tasks.filter(t => !t.completed))}
+            className="add-btn"
+            onClick={() => {
+              if (stats.completed > 0) {
+                setTasks(tasks.filter(t => !t.completed));
+              } else {
+                setTasks([]);
+              }
+            }}
           >
-            <RefreshCw size={14} /> Clear Completed
+            Clear Conversation
           </button>
         </motion.div>
       )}
