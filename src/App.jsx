@@ -162,7 +162,7 @@ const App = () => {
               exit={{ opacity: 0 }}
               style={{ textAlign: 'center', padding: '3rem', color: 'var(--text-secondary)' }}
             >
-              <Layers size={48} style={{ opacity: 0.2, marginBottom: '1rem' }} />
+              <Layers size={48} style={{ opacity: 0.4, marginBottom: '1rem', color: 'var(--primary)' }} />
               <p>No tasks found.</p>
             </motion.div>
           ) : (
