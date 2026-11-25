@@ -7,21 +7,18 @@ const DEFAULT_TASKS = [
     id: 1,
     text: "Finalize MERN Stack portfolio & deploy on Vercel",
     completed: true,
-    priority: "High",
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString()
   },
   {
     id: 2,
     text: "Review React 19 hooks & performance optimization",
     completed: false,
-    priority: "High",
     createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString()
   },
   {
     id: 3,
     text: "Practice REST API & JWT authentication interview questions",
     completed: false,
-    priority: "Medium",
     createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString()
   }
 ];
@@ -44,7 +41,6 @@ const App = () => {
   });
 
   const [inputValue, setInputValue] = useState('');
-  const [priority, setPriority] = useState('Medium');
   const [searchQuery, setSearchQuery] = useState('');
   const [filter, setFilter] = useState('all');
   const [editId, setEditId] = useState(null);
@@ -64,7 +60,6 @@ const App = () => {
       id: Date.now(),
       text: inputValue.trim(),
       completed: false,
-      priority: priority,
       createdAt: new Date().toISOString()
     };
 
@@ -173,24 +168,6 @@ const App = () => {
           </button>
         </div>
 
-        {/* Priority Picker */}
-        <div className="form-meta-row">
-          <div className="priority-picker">
-            <span className="picker-label">Priority:</span>
-            {(['Low', 'Medium', 'High']).map((p) => (
-              <button
-                key={p}
-                type="button"
-                className={`priority-select-btn priority-${p.toLowerCase()} ${priority === p ? 'active' : ''}`}
-                onClick={() => setPriority(p)}
-              >
-                <span className={`priority-indicator-dot ${p.toLowerCase()}`} />
-                {p}
-              </button>
-            ))}
-          </div>
-        </div>
-
         {/* Search */}
         <div className="search-wrapper">
           <Search
@@ -286,17 +263,14 @@ const App = () => {
                       <span className={`todo-text ${task.completed ? 'completed' : ''}`}>
                         {task.text}
                       </span>
-                      <div className="task-meta">
-                        <span className={`badge-priority badge-${(task.priority || 'medium').toLowerCase()}`}>
-                          {task.priority || 'Medium'}
-                        </span>
-                        {task.createdAt && (
+                      {task.createdAt && (
+                        <div className="task-meta">
                           <span className="task-timestamp">
                             <Clock size={11} />
                             {formatTime(task.createdAt)}
                           </span>
-                        )}
-                      </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>

@@ -218,73 +218,6 @@ h1 {
   box-shadow: none;
 }
 
-/* Priority Picker */
-.form-meta-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.priority-picker {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.picker-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  margin-right: 0.25rem;
-}
-
-.priority-select-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.35rem 0.75rem;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  font-family: inherit;
-  border: 1px solid var(--border);
-  background: #FFFFFF;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.priority-select-btn:hover {
-  background: #F8FAFC;
-  border-color: var(--border-strong);
-}
-
-.priority-indicator-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-.priority-indicator-dot.high { background: var(--danger); }
-.priority-indicator-dot.medium { background: var(--warning); }
-.priority-indicator-dot.low { background: var(--text-muted); }
-
-.priority-select-btn.active.priority-high {
-  background: var(--danger-light);
-  border-color: #FECACA;
-  color: #DC2626;
-}
-.priority-select-btn.active.priority-medium {
-  background: var(--warning-light);
-  border-color: #FDE68A;
-  color: #D97706;
-}
-.priority-select-btn.active.priority-low {
-  background: #F1F5F9;
-  border-color: var(--border-strong);
-  color: var(--text-primary);
-}
-
 /* Search Wrapper */
 .search-wrapper {
   position: relative;
@@ -461,35 +394,6 @@ h1 {
   align-items: center;
   gap: 0.6rem;
   flex-wrap: wrap;
-}
-
-.badge-priority {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 0.15rem 0.55rem;
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.badge-priority.badge-high {
-  background: var(--danger-light);
-  color: #DC2626;
-  border: 1px solid #FECACA;
-}
-
-.badge-priority.badge-medium {
-  background: var(--warning-light);
-  color: #D97706;
-  border: 1px solid #FDE68A;
-}
-
-.badge-priority.badge-low {
-  background: #F1F5F9;
-  color: #475569;
-  border: 1px solid var(--border);
 }
 
 .task-timestamp {
