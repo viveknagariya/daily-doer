@@ -2,41 +2,24 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Search, Trash2, Edit2, CheckCircle, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 
-const DEFAULT_TASKS = [
-  {
-    id: 1,
-    text: "Finalize MERN Stack portfolio & deploy on Vercel",
-    completed: true,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 4).toISOString()
-  },
-  {
-    id: 2,
-    text: "Review React 19 hooks & performance optimization",
-    completed: false,
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString()
-  },
-  {
-    id: 3,
-    text: "Practice REST API & JWT authentication interview questions",
-    completed: false,
-    createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString()
-  }
-];
-
 const App = () => {
   const [tasks, setTasks] = useState(() => {
     try {
       const saved = localStorage.getItem('daily_doer_tasks') || localStorage.getItem('vtodo_tasks');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          const hasOldDummy = parsed.some(t => t.text?.toLowerCase().includes('get job'));
-          if (!hasOldDummy) return parsed;
+        if (Array.isArray(parsed)) {
+          const sampleTexts = [
+            "Finalize MERN Stack portfolio & deploy on Vercel",
+            "Review React 19 hooks & performance optimization",
+            "Practice REST API & JWT authentication interview questions"
+          ];
+          return parsed.filter(t => !sampleTexts.includes(t.text) && !t.text?.toLowerCase().includes('get job'));
         }
       }
-      return DEFAULT_TASKS;
+      return [];
     } catch {
-      return DEFAULT_TASKS;
+      return [];
     }
   });
 
